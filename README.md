@@ -1,6 +1,6 @@
 # k-cli-pager
 
-K0809 · 分页浏览 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0809 · 分页浏览 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 终端文本分页器，按页高切分行区间并计算总页数与起止行号，越界页码与非法页高返回结构化错误。
 
@@ -11,7 +11,7 @@ K0809 · 分页浏览 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import cli_pager;`：
 
 ```sh
-k add kense-labs/k-cli-pager --version "^0.1.0"
+k add kense-labs/k-cli-pager --version "^0.1.1"
 k lock
 k audit
 ```
