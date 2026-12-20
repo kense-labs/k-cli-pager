@@ -10,5 +10,8 @@ fn main() {
     let bad = cli_pager::page_text(5, 2, 3);
     assert(!bad.ok && bad.rc == 2);
     assert(cli_pager::pager_diagnostic(bad.rc) == "page_out_of_range");
+    assert(cli_pager::pager_diagnostic(99) == "unknown_error");
+    let inv = cli_pager::page_text(5, 0, 0);
+    assert(!inv.ok && inv.rc == 1);
     print("E2E OK");
 }
