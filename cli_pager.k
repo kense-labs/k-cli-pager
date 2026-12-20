@@ -1,7 +1,7 @@
 namespace cli_pager;
 
 import std;
-import .internal.core;
+import .internal.cli_pager_core;
 
 struct PageView {
     ok:          bool = false,
@@ -23,7 +23,7 @@ fn page_text(total_lines: i64, page_height: i64, page_idx: i64) -> PageView {
     if total_lines < 0 || page_height <= 0 || page_idx < 0 {
         return PageView { ok: false, rc: 1, .. };
     }
-    let pages = core::ceil_div(total_lines, page_height);
+    let pages = cli_pager_core::ceil_div(total_lines, page_height);
     if page_idx >= pages {
         return PageView { ok: false, rc: 2, total_pages: pages, .. };
     }
