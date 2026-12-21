@@ -12,14 +12,14 @@ struct PageView {
     has_more:    bool = false,
 }
 
-fn pager_diagnostic(rc: i64) -> const u8[:] {
+inline fn pager_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_pager_dimension"; }
     if rc == 2 { return "page_out_of_range"; }
     return "unknown_error";
 }
 
-fn page_text(total_lines: i64, page_height: i64, page_idx: i64) -> PageView {
+inline fn page_text(total_lines: i64, page_height: i64, page_idx: i64) -> PageView {
     if total_lines < 0 || page_height <= 0 || page_idx < 0 {
         return PageView { ok: false, rc: 1, .. };
     }
